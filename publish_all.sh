@@ -18,9 +18,9 @@ fi
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VSIX_FILES=(
-  "$DIR/xrechnung-zugferd-validator/xrechnung-zugferd-validator-1.0.0.vsix"
-  "$DIR/bfsg-wcag-guard/bfsg-wcag-guard-1.0.0.vsix"
-  "$DIR/nis2-dora-guard/nis2-dora-guard-1.0.0.vsix"
+  "$DIR/xrechnung-zugferd-validator/xrechnung-zugferd-validator-1.0.1.vsix"
+  "$DIR/bfsg-wcag-guard/bfsg-wcag-guard-1.0.1.vsix"
+  "$DIR/nis2-dora-guard/nis2-dora-guard-1.0.1.vsix"
 )
 
 for vsix in "${VSIX_FILES[@]}"; do
