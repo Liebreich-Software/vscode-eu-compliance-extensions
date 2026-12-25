@@ -12,14 +12,17 @@
 - **ISO 13616 Mod-97 IBAN & SWIFT/BIC verification** across 31 European country lengths.
 - **SHA-256 Audit Report Export** (`XRechnung / E-Rechnung: Export SHA-256 Audit Report`).
 
-## Privacy Guarantee
-Zero network calls, zero telemetry, zero cloud uploads — confidential B2B/B2G invoices never leave your machine.
+## Privacy & Data Processing Boundary
+- **Local IDE Extension (this package):** 100% offline deterministic rule engine inside VS Code, Cursor & Windsurf — zero network calls, zero telemetry, zero cloud uploads. Confidential B2B/B2G invoices never leave your machine.
+- **Optional Online Open-Source KoSIT v1.6.3 Validation (`liebreichsoftware.com`):** Processed strictly in RAM (zero disk storage) on our German server; no invoice XML is persisted.
 
-## KoSIT-Validator-Prüfbericht (`19 €`), JetBrains `v2027.1.0` & Atlassian Connect-EOS (`31.01.2027`)
+## Production CI Gate & 2027 E-Invoicing Resources
 
-- **Free Online XRechnung 3.0.2 & ZUGFeRD 2.3 Validator + Open-Source KoSIT Validator Report (`3` Runs · RAM-Only · Zero-Storage · Ed25519 Seal):** **19 € final price per § 19 UStG** (no VAT charged; 100% credited toward the 390 € 48h fix if `REJECTED`) -> [liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/) ([Direct 19 € Checkout](https://liebreichsoftware.com/tools/de/audit-beauftragen/?paket=kosit-pruefbericht-19))
-- **JetBrains Marketplace IDE Suite (`v2027.1.0` · 5 Live · `17–18/18` IDEs · 100% Offline, Zero Egress):**
-  - [XRechnung 3.0 & ZUGFeRD Validator Lite (FREE · #37588)](https://plugins.jetbrains.com/plugin/37588-xrechnung-3-0--zugferd-validator-lite) · [XRechnung 3.0 Pro `v2027.1.0` (#37131)](https://plugins.jetbrains.com/plugin/37131-xrechnung-3-0--zugferd-en-16931-live-validator) · [ZeroLeak Secret & PII Guard `v2027.1.0` (#37129)](https://plugins.jetbrains.com/plugin/37129-zeroleak-secret--pii-guard) · [BFSG & WCAG 2.2 AA Guard `v2027.1.0` (#37130)](https://plugins.jetbrains.com/plugin/37130-bfsg--wcag-2-2-aa-live-guard) · [NIS2 & DORA Guard `v2027.1.0` (FREE · #37721)](https://plugins.jetbrains.com/plugin/37721-nis2--dora-live-compliance-guard)
-- **Atlassian `Runs on Atlassian` Connect-EOS `31.01.2027` Suite (`19/19` Live Zero-Egress Forge Apps · Free `1–10` Users):**
+- **Zero-Storage CI Regression Gate (`<= 16 KB` metadata, `0` XML uploads):** [E-Rechnung Release Gate (`99 €` / `199 €` / month, final price per § 19 UStG)](https://liebreichsoftware.com/de/e-rechnung-release-gate/)
+- **Free Online Validator + Open-Source KoSIT v1.6.3 Report (`3` Runs · RAM-Only · Ed25519 Seal):** **19 € final price per § 19 UStG** (no VAT charged; 100% credited toward the 48h fix if `REJECTED`) -> [liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/)
+- **Rejected 2027 ERP Exports (`48h` Diagnosis & Fix — `390 €` final price per § 19 UStG):** [DE 48h Export Fix](https://liebreichsoftware.com/de/e-rechnung-48h-fix/) · [EN 2027 E-Invoicing Fix](https://liebreichsoftware.com/en/germany-einvoicing-2027-xrechnung-fix/) · [ERP Partner Program](https://liebreichsoftware.com/partner/#erp-partner)
+- **JetBrains Marketplace IDE Suite (`v2027.1.0` · 7 Live · 100% Offline, Zero Egress):**
+  - [XRechnung Lite (#37588)](https://plugins.jetbrains.com/plugin/37588-xrechnung-3-0--zugferd-validator-lite) · [XRechnung Pro (#37131)](https://plugins.jetbrains.com/plugin/37131-xrechnung-3-0--zugferd-en-16931-live-validator) · [ZeroLeak Lite (#37739)](https://plugins.jetbrains.com/plugin/37739-zeroleak-secret--pii-guard-lite) · [ZeroLeak Pro (#37129)](https://plugins.jetbrains.com/plugin/37129-zeroleak-secret--pii-guard) · [BFSG Lite (#37740)](https://plugins.jetbrains.com/plugin/37740-bfsg--wcag-2-2-aa-guard-lite) · [BFSG Pro (#37130)](https://plugins.jetbrains.com/plugin/37130-bfsg--wcag-2-2-aa-live-guard) · [NIS2 & DORA (#37721)](https://plugins.jetbrains.com/plugin/37721-nis2--dora-live-compliance-guard)
+- **Atlassian `Runs on Atlassian` Connect-EOS `31.01.2027` Suite (`19/19` Live Zero-Egress Forge Apps):**
   - [Connect-EOS `31.01.2027` Migration Hub](https://liebreichsoftware.com/atlassian-connect-eos-migration/) · [20% DACH Solution Partner Hub](https://liebreichsoftware.com/de/partner/atlassian/) · [Zero-Egress Trust Center](https://liebreichsoftware.com/trust/) · [DORA Resilience Copilot](https://liebreichsoftware.com/apps/dora-resilience/)
 - **Support:** [liebreichsoftware.com/support.html](https://liebreichsoftware.com/support.html) · `support@liebreichsoftware.com`

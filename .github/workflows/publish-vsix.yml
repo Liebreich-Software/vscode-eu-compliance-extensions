@@ -25,7 +25,7 @@ jobs:
           node --test xrechnung-zugferd-validator/test/validator.test.js
           node --test bfsg-wcag-guard/test/analyzer.test.js
           node --test nis2-dora-guard/test/analyzer.test.js
-      - name: Package v1.0.1 .vsix bundles
+      - name: Package v1.0.2 .vsix bundles
         run: |
           for ext in xrechnung-zugferd-validator bfsg-wcag-guard nis2-dora-guard; do
             (cd "$ext" && npx --yes @vscode/vsce package --allow-missing-repository)

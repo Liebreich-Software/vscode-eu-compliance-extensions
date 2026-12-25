@@ -18,10 +18,17 @@ fi
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VSIX_FILES=(
-  "$DIR/xrechnung-zugferd-validator/xrechnung-zugferd-validator-1.0.1.vsix"
-  "$DIR/bfsg-wcag-guard/bfsg-wcag-guard-1.0.1.vsix"
-  "$DIR/nis2-dora-guard/nis2-dora-guard-1.0.1.vsix"
+  "$DIR/xrechnung-zugferd-validator/xrechnung-zugferd-validator-1.0.2.vsix"
+  "$DIR/bfsg-wcag-guard/bfsg-wcag-guard-1.0.2.vsix"
+  "$DIR/nis2-dora-guard/nis2-dora-guard-1.0.2.vsix"
 )
+
+for ext in xrechnung-zugferd-validator bfsg-wcag-guard nis2-dora-guard; do
+  if [[ ! -f "$DIR/$ext/$ext-1.0.2.vsix" ]]; then
+    echo "[Package] Building $ext-1.0.2.vsix ..."
+    (cd "$DIR/$ext" && npx --yes @vscode/vsce package --allow-missing-repository)
+  fi
+done
 
 for vsix in "${VSIX_FILES[@]}"; do
   if [[ ! -f "$vsix" ]]; then

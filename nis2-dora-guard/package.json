@@ -2,7 +2,7 @@
   "name": "nis2-dora-guard",
   "displayName": "NIS2 & DORA Live Compliance Guard (EU 2022/2555 & 2022/2554)",
   "description": "100% offline, zero-egress NIS2 & DORA live compliance linter for YAML, JSON, CSV (Register of Information), TOML, Dockerfiles, security.txt & SBOMs — 11 deterministic rules, ISO 17442 LEI Mod 97-10 validator & SHA-256 audit export.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "liebreich-software",
   "license": "SEE LICENSE IN LICENSE",
   "icon": "icon.png",

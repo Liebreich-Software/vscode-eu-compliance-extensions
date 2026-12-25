@@ -2,7 +2,7 @@
   "name": "bfsg-wcag-guard",
   "displayName": "BFSG, BITV 2.0 & WCAG 2.2 AA Live Guard",
   "description": "100% offline, zero-egress BFSG (Barrierefreiheitsstärkungsgesetz), BITV 2.0, EN 301 549 & WCAG 2.2 AA live linter for HTML, JSX, TSX, Vue, Svelte & CSS — 16 verified rules, exact sRGB contrast math & SHA-256 audit export.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "liebreich-software",
   "license": "SEE LICENSE IN LICENSE",
   "icon": "icon.png",
