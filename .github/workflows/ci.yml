@@ -1,0 +1,31 @@
+name: Test & Package VSIX Extensions
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run all 16 unit tests across 3 extensions
+        run: |
+          node --test xrechnung-zugferd-validator/test/validator.test.js
+          node --test bfsg-wcag-guard/test/analyzer.test.js
+          node --test nis2-dora-guard/test/analyzer.test.js
+      - name: Package all 3 .vsix extensions via @vscode/vsce
+        run: |
+          for ext in xrechnung-zugferd-validator bfsg-wcag-guard nis2-dora-guard; do
+            (cd "$ext" && npx --yes @vscode/vsce package --allow-missing-repository)
+          done
+          ls -lh */*.vsix
+      - name: Upload packaged .vsix artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: liebreich-vscode-extensions-vsix
+          path: "*/*.vsix"

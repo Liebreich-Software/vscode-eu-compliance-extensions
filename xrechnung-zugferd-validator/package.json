@@ -1,0 +1,64 @@
+{
+  "name": "xrechnung-zugferd-validator",
+  "displayName": "XRechnung 3.0, ZUGFeRD & E-Rechnung Live Validator (EN 16931)",
+  "description": "100% offline, zero-egress E-Rechnung (XRechnung 3.0.2 UBL/CII, ZUGFeRD 2.x, Factur-X, EN 16931) live validator with exact cent math, Leitweg-ID Mod 97-10, IBAN Mod-97, XXE guard & SHA-256 audit export — ready for the 01.01.2027 B2B mandate.",
+  "version": "1.0.0",
+  "publisher": "liebreich-software",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "homepage": "https://liebreichsoftware.com/de/xrechnung-erstellen-pruefen-pflicht-2026/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/vscode-eu-compliance-extensions.git"
+  },
+  "bugs": {
+    "url": "https://liebreichsoftware.com/support.html",
+    "email": "support@liebreichsoftware.com"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "xrechnung",
+    "zugferd",
+    "e-rechnung",
+    "erechnung",
+    "factur-x",
+    "en16931",
+    "peppol",
+    "leitweg-id",
+    "ubl",
+    "cii",
+    "xml",
+    "iban",
+    "germany",
+    "2027",
+    "compliance"
+  ],
+  "activationEvents": [
+    "onLanguage:xml",
+    "onCommand:liebreichXrechnung.validateActive",
+    "onCommand:liebreichXrechnung.exportEvidence"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "liebreichXrechnung.validateActive",
+        "title": "XRechnung / E-Rechnung: Validate Current XML Invoice"
+      },
+      {
+        "command": "liebreichXrechnung.exportEvidence",
+        "title": "XRechnung / E-Rechnung: Export SHA-256 Audit Report"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/validator.test.js"
+  }
+}

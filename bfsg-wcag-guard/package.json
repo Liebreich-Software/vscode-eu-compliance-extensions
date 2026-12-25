@@ -1,0 +1,66 @@
+{
+  "name": "bfsg-wcag-guard",
+  "displayName": "BFSG, BITV 2.0 & WCAG 2.2 AA Live Guard",
+  "description": "100% offline, zero-egress BFSG (Barrierefreiheitsstärkungsgesetz), BITV 2.0, EN 301 549 & WCAG 2.2 AA live linter for HTML, JSX, TSX, Vue, Svelte & CSS — 16 verified rules, exact sRGB contrast math & SHA-256 audit export.",
+  "version": "1.0.0",
+  "publisher": "liebreich-software",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "homepage": "https://liebreichsoftware.com/bfsg-index/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/vscode-eu-compliance-extensions.git"
+  },
+  "bugs": {
+    "url": "https://liebreichsoftware.com/support.html",
+    "email": "support@liebreichsoftware.com"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "bfsg",
+    "barrierefreiheit",
+    "bitv",
+    "wcag",
+    "eaa",
+    "accessibility",
+    "a11y",
+    "en301549",
+    "contrast",
+    "aria",
+    "germany",
+    "eu",
+    "compliance"
+  ],
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:css",
+    "onCommand:liebreichBfsg.auditActive",
+    "onCommand:liebreichBfsg.exportEvidence"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "liebreichBfsg.auditActive",
+        "title": "BFSG Guard: Check Current File (WCAG 2.2 AA)"
+      },
+      {
+        "command": "liebreichBfsg.exportEvidence",
+        "title": "BFSG Guard: Export SHA-256 Accessibility Report"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/analyzer.test.js"
+  }
+}

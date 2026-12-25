@@ -1,0 +1,66 @@
+{
+  "name": "nis2-dora-guard",
+  "displayName": "NIS2 & DORA Live Compliance Guard (EU 2022/2555 & 2022/2554)",
+  "description": "100% offline, zero-egress NIS2 & DORA live compliance linter for YAML, JSON, CSV (Register of Information), TOML, Dockerfiles, security.txt & SBOMs — 11 deterministic rules, ISO 17442 LEI Mod 97-10 validator & SHA-256 audit export.",
+  "version": "1.0.0",
+  "publisher": "liebreich-software",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "homepage": "https://liebreichsoftware.com/apps/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/vscode-eu-compliance-extensions.git"
+  },
+  "bugs": {
+    "url": "https://liebreichsoftware.com/support.html",
+    "email": "support@liebreichsoftware.com"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "nis2",
+    "dora",
+    "lei",
+    "roi",
+    "sbom",
+    "compliance",
+    "cybersecurity",
+    "eu",
+    "kritis",
+    "security",
+    "docker",
+    "yaml",
+    "csv"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:json",
+    "onLanguage:toml",
+    "onLanguage:dockerfile",
+    "onLanguage:plaintext",
+    "onLanguage:csv",
+    "onCommand:liebreichNis2Dora.scanActive",
+    "onCommand:liebreichNis2Dora.exportEvidence"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "liebreichNis2Dora.scanActive",
+        "title": "NIS2 & DORA Guard: Check Active File"
+      },
+      {
+        "command": "liebreichNis2Dora.exportEvidence",
+        "title": "NIS2 & DORA Guard: Export SHA-256 Evidence Report"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/analyzer.test.js"
+  }
+}
