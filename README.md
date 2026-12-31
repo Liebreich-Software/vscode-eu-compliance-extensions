@@ -1,6 +1,6 @@
 # Liebreich Software — Zero-Egress EU Compliance Extensions for VS Code, Cursor & Windsurf
 
-**3 100% offline, zero-egress VS Code / Open VSX extensions** for German & EU B2B compliance — zero telemetry, zero cloud uploads, deterministic local diagnostics + SHA-256 audit evidence export.
+**3 100% offline, zero-egress VS Code / Cursor / Windsurf / VSCodium (`.vsix`) extensions** for German & EU B2B compliance — zero telemetry, zero cloud uploads, deterministic local diagnostics + SHA-256 audit evidence export (Open VSX listing pending).
 
 | Extension | Version | Target Regulation / Mandate | Key Checks |
 |---|---|---|---|
