@@ -24,9 +24,36 @@ jobs:
       - name: Package all 3 .vsix extensions via @vscode/vsce
         run: |
           for ext in xrechnung-zugferd-validator bfsg-wcag-guard nis2-dora-guard; do
+            test -f "$ext/LICENSE.txt"
             (cd "$ext" && npx --yes @vscode/vsce package --allow-missing-repository)
           done
           ls -lh */*.vsix
+      - name: Verify VS Code Marketplace OPC LICENSE.txt & [Content_Types].xml gate
+        run: |
+          python3 - <<'PY'
+          import glob, pathlib, xml.etree.ElementTree as ET, zipfile
+          vsixs = sorted(glob.glob("*/*.vsix"))
+          assert len(vsixs) == 3, f"Expected 3 .vsix files, found {vsixs}"
+          for vp in vsixs:
+              with zipfile.ZipFile(vp) as z:
+                  assert z.testzip() is None, f"Corrupt ZIP: {vp}"
+                  names = set(z.namelist())
+                  assert "extension/LICENSE.txt" in names, f"Missing extension/LICENSE.txt in {vp}"
+                  ct = ET.fromstring(z.read("[Content_Types].xml"))
+                  exts = {("." + el.attrib["Extension"].lstrip(".")).lower() for el in ct if "Extension" in el.attrib}
+                  parts = {el.attrib["PartName"].lstrip("/") for el in ct if "PartName" in el.attrib}
+                  unmapped = [
+                      nm for nm in sorted(names)
+                      if nm != "[Content_Types].xml"
+                      and not nm.endswith("/")
+                      and pathlib.Path(nm).suffix.lower() not in exts
+                      and nm not in parts
+                  ]
+                  assert not unmapped, f"Unmapped OPC parts in {vp}: {unmapped}"
+                  vm = z.read("extension.vsixmanifest").decode("utf-8")
+                  assert "<License>extension/LICENSE.txt</License>" in vm, f"Manifest missing LICENSE.txt in {vp}"
+                  print(f"OPC_PASS {vp} ({len(names)} parts, 0 unmapped)")
+          PY
       - name: Upload packaged .vsix artifacts
         uses: actions/upload-artifact@v4
         with:

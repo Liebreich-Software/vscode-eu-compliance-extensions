@@ -4,7 +4,7 @@
   "description": "100% offline, zero-egress NIS2 & DORA live compliance linter for YAML, JSON, CSV (Register of Information), TOML, Dockerfiles, security.txt & SBOMs — 11 deterministic rules, ISO 17442 LEI Mod 97-10 validator & SHA-256 audit export.",
   "version": "1.0.2",
   "publisher": "liebreich-software",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "icon": "icon.png",
   "homepage": "https://liebreichsoftware.com/atlassian-connect-eos-migration/",
   "repository": {

@@ -4,7 +4,7 @@
   "description": "100% offline, zero-egress E-Rechnung (XRechnung 3.0.2 UBL/CII, ZUGFeRD 2.x, Factur-X, EN 16931) live validator with exact cent math, Leitweg-ID Mod 97-10, IBAN Mod-97, XXE guard & SHA-256 audit export — ready for the 01.01.2027 B2B mandate.",
   "version": "1.0.2",
   "publisher": "liebreich-software",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "icon": "icon.png",
   "homepage": "https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/",
   "repository": {

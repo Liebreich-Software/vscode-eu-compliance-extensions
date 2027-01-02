@@ -25,11 +25,23 @@ jobs:
           node --test xrechnung-zugferd-validator/test/validator.test.js
           node --test bfsg-wcag-guard/test/analyzer.test.js
           node --test nis2-dora-guard/test/analyzer.test.js
-      - name: Package v1.0.2 .vsix bundles
+      - name: Package v1.0.2 .vsix bundles & verify OPC LICENSE.txt
         run: |
           for ext in xrechnung-zugferd-validator bfsg-wcag-guard nis2-dora-guard; do
+            test -f "$ext/LICENSE.txt"
             (cd "$ext" && npx --yes @vscode/vsce package --allow-missing-repository)
           done
+          python3 - <<'PY'
+          import glob, pathlib, xml.etree.ElementTree as ET, zipfile
+          for vp in sorted(glob.glob("*/*.vsix")):
+              with zipfile.ZipFile(vp) as z:
+                  assert "extension/LICENSE.txt" in z.namelist(), f"Missing extension/LICENSE.txt in {vp}"
+                  ct = ET.fromstring(z.read("[Content_Types].xml"))
+                  exts = {("." + el.attrib["Extension"].lstrip(".")).lower() for el in ct if "Extension" in el.attrib}
+                  unmapped = [nm for nm in z.namelist() if nm != "[Content_Types].xml" and not nm.endswith("/") and pathlib.Path(nm).suffix.lower() not in exts]
+                  assert not unmapped, f"Unmapped OPC parts in {vp}: {unmapped}"
+          print("OPC_ALL_3_PASS")
+          PY
       - name: Publish to VS Code Marketplace & Open VSX (if PAT secrets configured)
         if: ${{ inputs.dry_run != true }}
         env:
